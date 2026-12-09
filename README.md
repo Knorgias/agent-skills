@@ -1,3 +1,3 @@
 # skills
 
-Install: `npx skills@latest add dreameronacloud/skills -g -a claude-code`
+Install: `npx skills@latest add Knorgias/agent-skills -g -y`
