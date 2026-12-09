@@ -19,12 +19,16 @@ Write `docs/ONBOARDING.md` for the repo you are opening: a first-pass map of its
 4. **Map the folders.** List the target root and one level below. Group siblings that share a purpose into one row, and leave out generated, vendored, and git-ignored directories (for example `node_modules/`, `dist/`, `.venv/`). Label a purpose only when a file you read makes it evident; otherwise write `unknown — verify`. Done when every entry at both levels is mapped, grouped, or left out.
 
 5. **Trace the architecture.** Find the entry points (for example `main` or `index` files, route or page directories, CLI or handler files). Follow their imports and calls to the modules they load and the external services they reach. Draw one `flowchart LR` from entry points through modules to external services, with at most 12 nodes. Add a `Deployment` subgraph only when deployment files exist (container, orchestration, IaC, or CD pipeline files). Done when every node and edge traces to a path you read.
+   - **Mermaid syntax note**: Define all nodes first, then edges. Use parentheses for directory paths in labels (e.g., `(src/pages/)`) instead of forward slashes alone, as this improves rendering in previews. Avoid inline complex paths in node definitions.
 
 6. **Draft the file** from the output template. Done when the header and the four sections appear in template order with no placeholders left.
 
 7. **Audit the draft.** Check every table row, folder entry, and chart node against the path it cites. Confirm the file contains no secret values or hardcoded-secret findings, the chart has at most 12 nodes, the architecture has at most 5 bullets, and the file runs under 120 lines. Fix each failure, then audit the whole draft again. Done when one full audit finds no failures.
+   - **Line count validation**: Use `view` with `view_range` on the final file to verify line count stays under 120. If over, consolidate bullets or remove edge cases.
+   - **Secret scan**: Search for patterns like `key:`, `secret`, `password`, `token`, `credential`, `api_key` in `.js`, `.ts`, `.mjs`, `.astro` files. Report all matches with file paths in step 9.
 
 8. **Write the file** to `docs/ONBOARDING.md` under the target root, creating `docs/` if it is missing. Leave it uncommitted. Done when the file exists at that path, uncommitted.
+   - **Directory creation**: If `docs/` doesn't exist and the `create` tool fails, ask the user to create it via shell (`mkdir -p docs/`) before retrying.
 
 9. **Report in chat.** Give the file path, the number of `unknown — verify` markers, and the paths of files with hardcoded secrets (paths only, or `none`). Done when all three appear in the reply.
 
@@ -84,7 +88,9 @@ Write `docs/ONBOARDING.md` for the repo you are opening: a first-pass map of its
 
 ```mermaid
 flowchart LR
-  entry["<entry point><br/><path>"] --> core["<module><br/><path>"] --> ext[("<external service><br/><path>")]
+  node1["label<br/>(path/)"]
+  node2["label<br/>(path/)"]
+  node1 --> node2
 ```
 
 - <up to 5 bullets: how the parts connect, or where to start reading; each ends with its cited path>
